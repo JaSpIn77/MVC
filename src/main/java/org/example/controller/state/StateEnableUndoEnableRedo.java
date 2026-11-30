@@ -30,6 +30,16 @@ public class StateEnableUndoEnableRedo extends UndoRedoState {
     @Override
     public UndoRedoState redo() {
         //TODO: Определить
+        LinkedList<AppAction> undoActivityList = getUndoActivityList();
+        LinkedList<AppAction> redoActivityList = getRedoActivityList();
+        AppAction action = redoActivityList.pollLast();
+        if (action != null) {
+            undoActivityList.add(action);
+            action.execute();
+        }
+        if (redoActivityList.size() == 0) {
+            return new StateEnableUndoDisableRedo(undoActivityList,redoActivityList);
+        }
         return this;
     }
 }

@@ -36,6 +36,6 @@ public class UndoMachine {
         undoRedoState.clearHistory();
         undoRedoState.addAction(action);
         //TODO: Определить переход по состоянию
-        //undoRedoState = ;
+        undoRedoState = new StateEnableUndoDisableRedo(undoRedoState.getUndoActivityList(), undoRedoState.getRedoActivityList());
     }
 }

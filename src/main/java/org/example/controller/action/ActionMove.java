@@ -29,4 +29,19 @@ public class ActionMove implements AppAction {
             lastPoint = point;
         }
     }
+
+    @Override
+    public void execute() {
+
+    }
+
+    @Override
+    public void unexecute() {
+
+    }
+
+    @Override
+    public AppAction cloneAction() {
+        return null;
+    }
 }

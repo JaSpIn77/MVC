@@ -13,6 +13,8 @@ public class ActionDraw implements AppAction {
     private Model model;
     private ShapeFactory shapeFactory;
     private final ShapeState shapeState;
+    private MyShape lastShape;
+    private boolean dragged;
 
     public ActionDraw(Model model, ShapeState shapeState) {
         this.model = model;
@@ -26,11 +28,29 @@ public class ActionDraw implements AppAction {
         firstPoint = point;
         MyShape shape = shapeFactory.createShape(shapeState);
         model.addShape(shape);
+        lastShape = shape;
+        dragged = false;
     }
 
     @Override
     public void mouseDragged(Point point) {
         secondPoint = point;
         model.changeShape(firstPoint, point);
+        dragged = true;
+    }
+
+    @Override
+    public void execute() {
+
+    }
+
+    @Override
+    public void unexecute() {
+
+    }
+
+    @Override
+    public AppAction cloneAction() {
+        return null;
     }
 }
