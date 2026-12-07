@@ -32,7 +32,7 @@ public class MyShape {
         fb.setShape(shape);
     }
 
-    // TODO: Попробовать вызовы через разные конструкторы, затем переделать создание через фабрику
+
     public MyShape(Color color, RectangularShape shape, FillBehavior fb) {
         this.color = color;
         this.shape = shape;

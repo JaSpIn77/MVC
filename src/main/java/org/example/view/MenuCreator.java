@@ -1,5 +1,6 @@
 package org.example.view;
 
+import lombok.Getter;
 import lombok.Setter;
 import org.example.controller.Controller;
 import org.example.controller.action.AppAction;
@@ -27,6 +28,11 @@ public class MenuCreator {
     private JRadioButtonMenuItem drawItem;
     private JRadioButtonMenuItem moveItem;
     private JRadioButtonMenuItem rgbItem;
+
+    @Getter
+    private Action undoAction;
+    @Getter
+    private Action redoAction;
 
 
 
@@ -59,18 +65,23 @@ public class MenuCreator {
 
         return menuBar;
     }
-    
+
     public JToolBar createToolBar(int orientation) {
         ArrayList<Action> actionArrayList = createToolBarItems();
         JToolBar jToolBar = new JToolBar(orientation);
-        actionArrayList.forEach(jToolBar::add);;
-        
+        actionArrayList.forEach(jToolBar::add);
+
+        createUndoRedoActions();
+        jToolBar.addSeparator();
+        jToolBar.add(undoAction);
+        jToolBar.add(redoAction);
+
         return jToolBar;
     }
 
     private ArrayList<Action> createToolBarItems() {
         ArrayList<Action> menuItems = new ArrayList<>();
-       URL fillUrl = getClass().getClassLoader().getResource("ico/fill_16x16.png");
+        URL fillUrl = getClass().getClassLoader().getResource("ico/fill_16x16.png");
         ImageIcon fillIco = fillUrl == null ? null : new ImageIcon(fillUrl);
         AppCommand fillCommand = new SwitchFill(true, shapeState, fillItem, noFillItem);
         menuItems.add(new CommandActionListener("С заливкой", fillIco, fillCommand));
@@ -111,6 +122,18 @@ public class MenuCreator {
 
 
         return menuItems;
+    }
+
+    private void createUndoRedoActions() {
+        URL undoUrl = getClass().getClassLoader().getResource("ico/undo_16x16.png");
+        ImageIcon undoIco = undoUrl == null ? null : new ImageIcon(undoUrl);
+        undoAction = new CommandActionListener("Отменить", undoIco, new SwitchUndo(controller));
+        undoAction.putValue(Action.SHORT_DESCRIPTION, "Отменить");
+
+        URL redoUrl = getClass().getClassLoader().getResource("ico/redo_16x16.png");
+        ImageIcon redoIco = redoUrl == null ? null : new ImageIcon(redoUrl);
+        redoAction = new CommandActionListener("Повторить", redoIco, new SwitchRedo(controller));
+        redoAction.putValue(Action.SHORT_DESCRIPTION, "Повторить");
     }
 
     private JMenu creatorFillMenu() {

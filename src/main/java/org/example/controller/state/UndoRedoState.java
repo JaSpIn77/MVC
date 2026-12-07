@@ -19,14 +19,18 @@ public abstract class UndoRedoState {
     }
 
     public abstract UndoRedoState undo();
+
     public abstract UndoRedoState redo();
 
-    public void clearHistory(){
+    public void clearHistory() {
         redoActivityList.clear();
     }
-    public  void addAction(AppAction action){
-        if(undoActivityList.size() != MAX_UNDO){
-            undoActivityList.add(action);
+
+    public void addAction(AppAction action) {
+
+        if (undoActivityList.size() == MAX_UNDO) {
+            undoActivityList.removeFirst();
         }
+        undoActivityList.add(action);
     }
 }

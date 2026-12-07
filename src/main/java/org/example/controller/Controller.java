@@ -10,18 +10,13 @@ import org.example.model.factory.ShapeType;
 import org.example.view.MenuCreator;
 import org.example.view.MyFrame;
 import org.example.view.MyPanel;
-import org.example.view.menu.CommandActionListener;
-import org.example.view.menu.SwitchRedo;
-import org.example.view.menu.SwitchUndo;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 
 // TODO: Сделать singleton класс
 public class Controller {
-    
+
     private static Controller instance;
     private final Model model;
     private final MyFrame frame;
@@ -29,8 +24,8 @@ public class Controller {
     private AppAction action;
     private ShapeState shapeState;
     private final UndoMachine undoMachine = new UndoMachine();
-    private Action undoAction;
-    private Action redoAction;
+    private final Action undoAction;
+    private final Action redoAction;
     private Controller() {
         model = new Model();
         panel = new MyPanel(this);
@@ -49,11 +44,8 @@ public class Controller {
         JToolBar jToolBar = menuCreator.createToolBar(JToolBar.VERTICAL);
         frame.add(jToolBar, BorderLayout.EAST);
 
-        undoAction = new CommandActionListener("Отменить", new SwitchUndo(this));
-        redoAction = new CommandActionListener("Повторить", new SwitchRedo(this));
-        jToolBar.addSeparator();
-        jToolBar.add(undoAction);
-        jToolBar.add(redoAction);
+        undoAction = menuCreator.getUndoAction();
+        redoAction = menuCreator.getRedoAction();
         updateUndoRedo();
 
         frame.setPanel(panel);
@@ -70,10 +62,18 @@ public class Controller {
         return instance;
     }
     public void mousePressed(Point point) {
-       action.mousePressed(point);
+        action.mousePressed(point);
     }
     public void mouseDragged(Point point) {
-       action.mouseDragged(point);
+        action.mouseDragged(point);
+    }
+    public void mouseReleased() {
+
+        AppAction completed = action.cloneAction();
+        if (completed != null) {
+            undoMachine.add(completed);
+            updateUndoRedo();
+        }
     }
 
     public void draw(Graphics2D g2) {
@@ -95,7 +95,7 @@ public class Controller {
         updateUndoRedo();
     }
     private void updateUndoRedo() {
-        undoAction.setEnabled(undoMachine.isEnableRedo());
-        redoAction.setEnabled(undoMachine.isEnableUndo());
+        undoAction.setEnabled(undoMachine.isEnableUndo());
+        redoAction.setEnabled(undoMachine.isEnableRedo());
     }
 }
